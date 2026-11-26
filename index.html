@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동네패스 · 후문 어디서 먹어도 스탬프는 한 장에</title>
+<meta name="description" content="삼육대 후문 가게 어디서 결제해도 영수증만 찍으면 스탬프가 한 장에 모여요. 10개면 쿠폰 1장. 2027년 3월 베타.">
+<meta name="theme-color" content="#0B8A4E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="동네패스 · 후문 어디서 먹어도 스탬프는 한 장에">
+<meta property="og:description" content="영수증만 찍으면 후문 가게 스탬프가 한 장에 모여요. 2027년 3월, 삼육대 후문에서 먼저.">
+<meta property="og:image" content="https://khwee2000.github.io/dongnepass/assets/og.png">
+<meta property="og:url" content="https://khwee2000.github.io/dongnepass/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo_sym_g.png">
+<link rel="preload" href="assets/fonts/Pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 전체 글꼴(2MB)은 쪽에 없는 글자가 나올 때만 받고, 평소엔 이 쪽 글자만 담은 작은 파일을 씀 */
+@font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-subset.woff2") format("woff2-variations"),url("assets/fonts/Pretendard-subset.woff2") format("woff2");font-weight:45 920;font-display:swap;unicode-range:/*SUBSET_RANGE*/U+0020-007E,U+00A0,U+00B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+203B,U+20A9,U+AC00,U+AC04,U+AC19,U+AC1C,U+AC74,U+AC78,U+AC8C,U+ACB0,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD6D,U+ADF8,U+ADFC,U+AE00,U+AE08,U+AE30,U+AE40,U+AE4C,U+AED8,U+AF34,U+B00C,U+B05D,U+B07C,U+B098,U+B0A0,U+B0A8,U+B0B4,U+B118,U+B124,U+B144,U+B178,U+B204,U+B290,U+B294,U+B298,U+B2D8,U+B2E4,U+B2E8,U+B2F4,U+B2F9,U+B300,U+B36E,U+B3C4,U+B3D9,U+B3FC,U+B418,U+B450,U+B4E0,U+B4E4,U+B514,U+B530,U+B54C,U+B5A0,U+B5BB,U+B738,U+B77C-B77D,U+B7EC,U+B85C,U+B8CC,U+B8E8,U+B97C,U+B984,U+B987,U+B9AC,U+B9BC-B9BD,U+B9C8-B9C9,U+B9CC,U+B9E4,U+BA39,U+BA3C,U+BA54,U+BA74,U+BA85,U+BAA8,U+BB34,U+BB36,U+BB38,U+BBF8,U+BC14,U+BC1B-BC1C,U+BC25,U+BC29,U+BC30,U+BC88,U+BC95,U+BCA0,U+BCF4,U+BD10,U+BD84,U+BD88,U+BE44,U+BE48,U+BE75,U+C0AC,U+C0B0,U+C0BC,U+C0DD,U+C11C,U+C120,U+C131,U+C138,U+C154,U+C18C-C18D,U+C190,U+C218,U+C22B,U+C2A4,U+C2DC,U+C2E0,U+C2EC,U+C368,U+C4F0,U+C500,U+C544,U+C548,U+C54A,U+C54C,U+C561,U+C571,U+C57D,U+C5B4,U+C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5EC,U+C5F0,U+C5F4,U+C601,U+C608,U+C624,U+C628,U+C62C,U+C644,U+C654,U+C65C,U+C694,U+C6B0,U+C6D0,U+C6D4,U+C721,U+C728,U+C73C,U+C740,U+C744,U+C74C,U+C758,U+C774,U+C778,U+C77C-C77D,U+C788,U+C790-C791,U+C7A5,U+C7AC,U+C800-C801,U+C804,U+C811,U+C815,U+C81C,U+C885,U+C8E0,U+C8FC,U+C900,U+C911,U+C99D,U+C9C0-C9C1,U+C9D1,U+CABD,U+CC0D,U+CC2C,U+CC3E,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CD08,U+CD2C,U+CD5C,U+CD9C,U+CE74,U+CEE4,U+CFE0,U+D0C0,U+D0DD,U+D0EC-D0ED,U+D1B5,U+D30C,U+D328,U+D398,U+D3C9,U+D3F0,U+D488,U+D504,U+D558-D559,U+D55C,U+D560,U+D568,U+D574,U+D600,U+D61C,U+D638,U+D654-D655,U+D68C,U+D6C4,U+D734,U+D78C}
+
+:root{
+  --g:#0B8A4E;--gd:#08713F;--g9:#073F27;--mint:#B8F0CF;--tint:#E3F4EA;
+  --ink:#111511;--s1:#4B5158;--s2:#737A82;--bg:#F3F5F8;--line:#E6E8EC;
+  --paper:#F7F1E6;--stampink:#C4573F;--out:#E7EBE8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--out);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;background:var(--out);line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.page{position:relative;max-width:480px;margin:0 auto;background:#fff;overflow:hidden}
+@media (min-width:520px){.page{box-shadow:0 0 0 1px rgba(10,30,20,.04),0 40px 100px -50px rgba(10,30,20,.35)}}
+
+/* 공통 */
+.sec{padding:80px 24px}
+.eye{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--g)}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;background:var(--tint);color:var(--gd);font-size:12.5px;font-weight:700}
+h2{margin-top:12px;font-size:28px;line-height:1.34;font-weight:800;letter-spacing:-.045em}
+.lead{margin-top:14px;font-size:16px;line-height:1.65;color:var(--s1)}
+
+/* 1 첫 화면 */
+.hero{position:relative;background:var(--g);color:#fff;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.04em}
+.logo img{width:26px;height:auto}
+.nav .lk{font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:10px 0}
+.copy{padding:36px 24px 0}
+.kick{font-size:14px;font-weight:600;color:var(--mint)}
+h1{margin-top:16px;font-size:clamp(34px,10.4vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.055em}
+h1 .ln{display:block}
+h1 .l1{display:flex;align-items:center;gap:.1em;height:1.36em}
+.swap{position:relative;display:inline-block;flex:none;height:1.24em;border-radius:.62em;background:#fff;color:var(--g);overflow:hidden;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.swap span{position:absolute;left:0;top:0;height:100%;padding:0 .36em .04em;display:flex;align-items:center;white-space:nowrap;transform:translateY(110%);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.swap span.on{transform:none;opacity:1}
+.swap span.out{transform:translateY(-110%);opacity:0}
+.sub{margin-top:18px;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.86);font-weight:500}
+.cta{margin-top:26px;display:flex;align-items:center;gap:22px}
+.btw{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:26px;background:#fff;color:var(--gd);font-size:16px;font-weight:700}
+.lku{font-size:15px;font-weight:600;color:rgba(255,255,255,.92);padding-bottom:2px;box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.5)}
+.hph{position:relative;height:392px;margin-top:44px}
+.phone{position:absolute;left:50%;top:20px;width:272px;margin-left:-136px;border-radius:44px;background:#fff;padding:10px;box-shadow:0 40px 80px -30px rgba(0,30,15,.6)}
+.scr{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:750/1624;background:var(--bg)}
+.scr img{width:100%;height:auto}
+.toast{position:absolute;left:50%;top:0;z-index:3;width:252px;margin-left:-126px;background:#fff;color:var(--ink);border-radius:18px;padding:11px 14px 11px 11px;display:flex;align-items:center;gap:11px;box-shadow:0 18px 40px -16px rgba(0,30,15,.5);opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.toast.on{opacity:1;transform:none}
+.toast .st{width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;flex:none}
+.toast .st img{width:23px}
+.toast b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.toast em{font-style:normal;color:var(--g)}
+.toast small{display:block;font-size:12.5px;color:#5B645F;margin-top:1px}
+
+/* 2 왜 한 장인가 */
+.cmp{margin-top:40px}
+.cmp-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.cmp-h span{font-size:14px;font-weight:600;color:var(--s2)}
+.cmp-h b{font-size:22px;font-weight:800;letter-spacing:-.04em;color:#A0A6AD}
+.cmp-h b.g{color:var(--g)}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 2px}
+.paper{background:var(--paper);border-radius:10px;padding:13px 13px 14px;box-shadow:0 10px 22px -14px rgba(70,45,10,.45),0 1px 2px rgba(70,45,10,.08);transform:rotate(var(--r,0deg))}
+.paper p{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;color:#3D342A}
+.paper p small{font-size:12px;font-weight:600;color:#9A8F80}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.dots i{aspect-ratio:1;border-radius:50%;background:rgba(90,70,40,.09)}
+.dots i.on{background:var(--stampink);color:var(--paper);font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:0;box-shadow:inset 0 0 0 2px var(--stampink),inset 0 0 0 3.2px var(--paper)}
+.cmp + .cmp{margin-top:44px}
+.pass{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(10,50,30,.4),0 1px 3px rgba(10,30,20,.06)}
+.pass-h{background:var(--tint);padding:14px 18px}
+.pass-h small{display:block;font-size:12.5px;color:var(--s1)}
+.pass-h b{display:block;font-size:19px;font-weight:800;letter-spacing:-.04em;margin-top:1px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:16px 18px 6px}
+.stp{aspect-ratio:1;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 3px var(--g),inset 0 0 0 5px #fff;display:flex;align-items:center;justify-content:center}
+.stp img{width:52%}
+.pass-f{padding:10px 18px 15px;font-size:12.5px;color:var(--s2)}
+
+/* 3 쓰는 법 */
+.how{background:var(--bg)}
+.tabs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:#E6E9ED}
+.tab{position:relative;overflow:hidden;border:0;background:none;border-radius:14px;height:60px;cursor:pointer;color:var(--s2);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent}
+.tab .n{font-size:12px;font-weight:700;color:#A0A6AD}
+.tab span{position:relative;z-index:1}
+.tab::before{content:"";position:absolute;inset:0;background:var(--tint);transform:scaleX(0);transform-origin:left;opacity:0}
+.tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,40,.08)}
+.tab[aria-selected="true"] .n{color:var(--g)}
+.tab.run::before{opacity:1;animation:fill var(--dur,3s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.cap{margin-top:18px;min-height:52px;text-align:center;font-size:17px;line-height:1.5;font-weight:700;letter-spacing:-.035em}
+.dphone{position:relative;width:248px;margin:18px auto 0;border-radius:42px;background:#16191C;padding:9px;box-shadow:0 36px 70px -34px rgba(10,20,15,.55)}
+.dphone .scr{border-radius:33px}
+.dphone .scr img{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.dphone .scr img.on{opacity:1}
+.rules{margin-top:28px;text-align:center;font-size:13px;line-height:1.7;color:var(--s2)}
+
+/* 4 오늘의 혜택 */
+.board{margin-top:32px;background:var(--bg);border-radius:24px;padding:14px;display:grid;gap:10px}
+.bnf{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 18px -10px rgba(20,30,40,.18)}
+.bnf .ph{flex:none;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#F3EBCF}
+.bnf .ph img{width:100%;height:100%;object-fit:cover}
+.bnf small{display:block;font-size:13px;color:var(--s1)}
+.bnf b{display:block;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.03em;color:var(--g)}
+.bnf em{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;color:#fff;background:#1E2226;border-radius:99px;padding:3px 9px}
+.note{margin-top:12px;padding:0 6px;font-size:12.5px;color:var(--s2)}
+
+/* 5 후문 가게들 */
+.shops{background:#EEF6F1;text-align:center}
+.shops .eye{justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile:nth-child(2){transform:translateY(18px)}
+.tile .ph{width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 26px -16px rgba(10,50,30,.45)}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile b{font-size:14px;font-weight:700;letter-spacing:-.03em}
+.tile .ph.open{display:flex;align-items:center;justify-content:center;background:#fff;color:var(--g);font-size:13.5px;font-weight:700;line-height:1.4}
+.tile .ph.open b{color:var(--g)}
+.mid{margin:52px 0 34px;font-size:23px;line-height:1.42;font-weight:800;letter-spacing:-.045em}
+.shops .note{margin-top:30px;padding:0}
+
+/* 6 사장님 */
+.owner{background:var(--g9);color:#fff}
+.owner .eye{color:var(--mint)}
+.oi{margin-top:52px}
+.oi h3{font-size:20px;font-weight:700;letter-spacing:-.035em}
+.oi p{margin-top:6px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.74)}
+.frag{margin-top:18px}
+.frag.panel{background:var(--bg);border-radius:20px;overflow:hidden}
+.kpis{display:grid;gap:10px}
+.kpis img{width:88%;border-radius:17px;box-shadow:0 16px 30px -18px rgba(0,0,0,.55)}
+.kpis img:nth-child(2){margin-left:12%}
+.kpis img:nth-child(3){margin-left:5%}
+.settle{background:rgba(255,255,255,.07);border-radius:20px;padding:18px}
+.settle .stamps{padding:0;gap:5px;grid-template-columns:repeat(10,1fr)}
+.settle .stp{box-shadow:inset 0 0 0 1.5px var(--g),inset 0 0 0 2.8px #fff}
+.settle .stp img{width:56%}
+.settle p{margin-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:rgba(255,255,255,.86)}
+.settle p b{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;background:#fff;color:var(--gd);font-size:15px;font-weight:800}
+.free{margin-top:56px;padding-top:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.free strong{font-size:22px;line-height:1.35;font-weight:800;letter-spacing:-.04em}
+.free .btw{height:48px;padding:0 20px;font-size:15px;flex:none}
+
+/* 7 마지막 */
+.join{padding-bottom:64px}
+.join h2{font-size:30px}
+.form{margin-top:16px;background:var(--bg);border-radius:22px;padding:20px}
+.join h2 + .form{margin-top:32px}
+.form h3{margin-top:10px;font-size:19px;font-weight:700;letter-spacing:-.035em}
+.form .chip.dk{background:#E3E6EA;color:var(--s1)}
+.fld{display:block;margin-top:10px}
+.fld input{display:block;width:100%;height:52px;border:0;border-radius:14px;background:#fff;padding:0 16px;font-size:16px;outline:none;box-shadow:0 1px 2px rgba(20,30,40,.05)}
+.fld input::placeholder{color:#9AA1A8}
+.fld input:focus{box-shadow:inset 0 0 0 2px var(--g)}
+.form h3 + .fld{margin-top:14px}
+.sbt{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--g);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.sbt.dk{background:#1E2226}
+.msg{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--gd);text-align:center;min-height:0}
+.msg:empty{display:none}
+
+footer{padding:36px 24px 52px;background:var(--bg);color:var(--s2);font-size:13px;line-height:1.7}
+footer .logo{color:var(--ink);font-size:16px}
+footer .logo img{width:22px}
+footer p{margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero" id="top">
+  <nav class="nav">
+    <a class="logo" href="#top"><img src="assets/img/sym_white.png" width="26" height="19" alt="">동네패스</a>
+    <a class="lk" href="#owner">사장님이신가요?</a>
+  </nav>
+  <div class="copy">
+    <p class="kick">2027년&nbsp;3월, 삼육대 후문에서 시작해요</p>
+    <h1 aria-label="밥심, 카페 느루, 면발당, 온기 베이커리. 어디서 먹어도 스탬프는 한 장에">
+      <span class="ln l1" aria-hidden="true"><span class="swap" id="swap"><span class="on">밥심</span><span>카페 느루</span><span>면발당</span><span>온기 베이커리</span></span><span>에서</span></span>
+      <span class="ln" id="verb" aria-hidden="true">먹어도</span>
+      <span class="ln" aria-hidden="true">스탬프는 한&nbsp;장에</span>
+    </h1>
+    <p class="sub">제휴 가게 어디서 결제해도<br>영수증만 찍으면 돼요.</p>
+    <div class="cta"><a class="btw" href="#join">출시 알림 받기</a><a class="lku" href="#how">어떻게 쓰나요?</a></div>
+  </div>
+  <div class="hph">
+    <div class="phone"><div class="scr"><img src="assets/screens/f25.webp" width="750" height="1624" fetchpriority="high" alt="가게 5곳에서 모은 스탬프 10개가 한 장에 모인 동네패스 화면"></div></div>
+    <div class="toast on" id="toast" aria-hidden="true"><span class="st"><img src="assets/img/sym_white.png" alt=""></span><div><b>스탬프 <em>+1</em> · <span id="tshop">밥심</span></b><small>영수증 확인 완료</small></div></div>
+  </div>
+</header>
+
+<section class="sec" id="why">
+  <p class="eye">왜 한 장인가요</p>
+  <h2>후문에서 열&nbsp;번 먹어도<br>쿠폰은 0장이었죠</h2>
+  <p class="lead">가게마다 따로 모으면 0장, 한&nbsp;장에 모으면 1장이에요.</p>
+
+  <div class="cmp">
+    <div class="cmp-h"><span>가게마다 종이 쿠폰</span><b>쿠폰&nbsp;0장</b></div>
+    <div class="papers" aria-label="밥심 3개, 카페 느루 3개, 온기 베이커리 2개, 면발당 2개가 찍힌 종이 쿠폰 네 장">
+      <div class="paper" style="--r:-2deg"><p>밥심<small>3&nbsp;/&nbsp;10</small></p><div class="dots"><i class="on">밥</i><i class="on">밥</i><i class="on">밥</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="paper" style="--r:1.6deg"><p>카페 느루<small>3&nbsp;/&nbsp;10</small></p><div class="dots"><i class="on">느</i><i class="on">느</i><i class="on">느</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="paper" style="--r:1.2deg"><p>온기 베이커리<small>2&nbsp;/&nbsp;10</small></p><div class="dots"><i class="on">온</i><i class="on">온</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="paper" style="--r:-1.4deg"><p>면발당<small>2&nbsp;/&nbsp;10</small></p><div class="dots"><i class="on">면</i><i class="on">면</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+
+  <div class="cmp">
+    <div class="cmp-h"><span>동네패스 한&nbsp;장</span><b class="g">쿠폰&nbsp;1장</b></div>
+    <div class="pass" aria-label="가게 4곳에서 찍은 스탬프 10개가 다 찬 동네패스 한 장">
+      <div class="pass-h"><small>가게 4곳에서 찍은 한&nbsp;장</small><b>스탬프 10개 완성</b></div>
+      <div class="stamps" aria-hidden="true"><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i></div>
+      <p class="pass-f">밥심 3 · 카페 느루 3 · 온기 베이커리 2 · 면발당 2</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <p class="eye">쓰는 법</p>
+  <h2>찍고, 모으고, 쓰면 끝</h2>
+  <div class="tabs" role="tablist" aria-label="쓰는 법 세 단계">
+    <button class="tab" role="tab" id="t0" aria-controls="howpanel" aria-selected="true"><span class="n">1</span><span>영수증 찍기</span></button>
+    <button class="tab" role="tab" id="t1" aria-controls="howpanel" aria-selected="false" tabindex="-1"><span class="n">2</span><span>한&nbsp;장에 적립</span></button>
+    <button class="tab" role="tab" id="t2" aria-controls="howpanel" aria-selected="false" tabindex="-1"><span class="n">3</span><span>쿠폰 쓰기</span></button>
+  </div>
+  <div id="howpanel" role="tabpanel" aria-labelledby="t0">
+    <p class="cap" id="cap" aria-live="polite">결제한 영수증을<br>앱으로 찍어요</p>
+    <div class="dphone"><div class="scr">
+      <img class="on" src="assets/screens/f33.webp" width="750" height="1624" loading="lazy" alt="밥심 영수증을 촬영하는 화면">
+      <img src="assets/screens/f5.webp" width="750" height="1624" loading="lazy" alt="스탬프 2개가 찍혀 10개를 다 모은 화면">
+      <img src="assets/screens/f7.webp" width="750" height="1624" loading="lazy" alt="카페 느루 매장 QR을 읽고 아메리카노 쿠폰을 쓰는 화면">
+    </div></div>
+  </div>
+  <p class="rules">같은 영수증 1회 · 같은 가게 하루 1회<br>결제 후 24시간 이내 · 스탬프 10개 = 쿠폰&nbsp;1장</p>
+</section>
+
+<section class="sec" id="today">
+  <p class="eye">오늘의 혜택</p>
+  <h2>한가한 시간엔<br>스탬프가 2배, 3배</h2>
+  <p class="lead">사장님이 직접 건 혜택이 그날 앱에 떠요.</p>
+  <div class="board">
+    <div class="bnf"><div class="ph"><img src="assets/img/bapsim.webp" width="360" height="360" loading="lazy" alt=""></div><div><small>밥심</small><b>스탬프 2배</b><em>오후&nbsp;4시까지</em></div></div>
+    <div class="bnf"><div class="ph"><img src="assets/img/neuru.webp" width="360" height="360" loading="lazy" alt=""></div><div><small>카페 느루</small><b>스탬프 3배</b><em>오후&nbsp;5시까지</em></div></div>
+    <div class="bnf"><div class="ph"><img src="assets/img/myeon.webp" width="360" height="360" loading="lazy" alt=""></div><div><small>면발당 · 국수 주문하면</small><b>만두 무료</b><em>오후&nbsp;5시 30분까지</em></div></div>
+  </div>
+</section>
+
+<section class="sec shops" id="shops">
+  <p class="eye">후문 가게들 <span class="chip">예시</span></p>
+  <div class="tiles">
+    <div class="tile"><div class="ph"><img src="assets/img/bapsim.webp" width="360" height="360" loading="lazy" alt=""></div><b>밥심</b></div>
+    <div class="tile"><div class="ph"><img src="assets/img/neuru.webp" width="360" height="360" loading="lazy" alt=""></div><b>카페 느루</b></div>
+    <div class="tile"><div class="ph"><img src="assets/img/myeon.webp" width="360" height="360" loading="lazy" alt=""></div><b>면발당</b></div>
+  </div>
+  <p class="mid">밥집, 카페, 국숫집, 빵집<br>후문 가게가 한&nbsp;장으로 묶여요</p>
+  <div class="tiles">
+    <div class="tile"><div class="ph"><img src="assets/img/ongi.webp" width="360" height="360" loading="lazy" alt=""></div><b>온기 베이커리</b></div>
+    <div class="tile"><div class="ph"><img src="assets/img/deopbap.webp" width="360" height="360" loading="lazy" alt=""></div><b>덮밥 한그릇</b></div>
+    <div class="tile"><div class="ph open">함께할 가게<br>찾는 중</div><b>&nbsp;</b></div>
+  </div>
+  <p class="note">시제품 속 예시 가게예요.</p>
+</section>
+
+<section class="sec owner" id="owner">
+  <p class="eye">사장님께</p>
+  <h2>한가한 시간만 골라<br>손님을 불러요</h2>
+
+  <div class="oi">
+    <h3>빈 시간에만 혜택 걸기</h3>
+    <p>손님이 적은 시간에만 스탬프 2배를 걸어요.</p>
+    <div class="frag panel"><img src="assets/screens/f24_part.webp" width="750" height="514" loading="lazy" alt="최근 4주 기준 오후 2시에서 5시가 가장 비어 있다는 제안과 스탬프 2배 선택 화면"></div>
+  </div>
+
+  <div class="oi">
+    <h3>손님 · 결제액 · 재방문</h3>
+    <p>누가 다시 왔는지 바로 봐요.</p>
+    <div class="frag kpis">
+      <img src="assets/screens/f11_guests.webp" width="660" height="244" loading="lazy" alt="오늘 손님 14명, 처음 5명, 다시 9명">
+      <img src="assets/screens/f11_sales.webp" width="660" height="244" loading="lazy" alt="오늘 동네패스 매출 112,500원">
+      <img src="assets/screens/f11_revisit.webp" width="660" height="244" loading="lazy" alt="11월 재방문율 64%">
+    </div>
+  </div>
+
+  <div class="oi">
+    <h3>가게끼리 정산 없음</h3>
+    <p>우리 가게에서 찍힌 스탬프 10개마다 쿠폰 1장만 내요.</p>
+    <div class="frag settle">
+      <div class="stamps" aria-hidden="true"><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i><i class="stp"><img src="assets/img/sym_white.png" alt=""></i></div>
+      <p>우리 가게 스탬프 10개<b>쿠폰&nbsp;1장</b></p>
+    </div>
+  </div>
+
+  <div class="free"><strong>처음 3개월은<br>무료예요</strong><a class="btw" href="#ask">제휴 문의하기</a></div>
+</section>
+
+<section class="sec join" id="join">
+  <h2>2027년&nbsp;3월,<br>삼육대 후문에서 먼저</h2>
+
+  <form class="form" id="f-student" novalidate>
+    <span class="chip">학생</span>
+    <h3>출시 알림 받기</h3>
+    <label class="fld"><span class="sr">휴대폰 번호</span><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 번호"></label>
+    <button class="sbt" type="submit">알림 받기</button>
+    <p class="msg" role="status"></p>
+  </form>
+
+  <form class="form" id="ask" novalidate>
+    <span class="chip dk">사장님</span>
+    <h3>제휴 문의</h3>
+    <label class="fld"><span class="sr">가게 이름</span><input type="text" name="shop" autocomplete="organization" placeholder="가게 이름"></label>
+    <label class="fld"><span class="sr">연락처</span><input type="tel" name="contact" inputmode="numeric" autocomplete="tel" placeholder="연락처"></label>
+    <button class="sbt dk" type="submit">문의 남기기</button>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <a class="logo" href="#top"><img src="assets/img/sym_green.png" width="22" height="16" alt="">동네패스</a>
+  <p>삼육대 후문 베타 2027.3<br>화면 속 가게 이름과 숫자는 시제품 예시예요.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var still=/[?&]shot/.test(location.search);
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var moving=!still&&!calm;
+
+  /* 1 첫 화면: 가게 이름 알약이 바뀌고 알림이 다시 뜸 */
+  var sw=document.getElementById('swap'),items=[].slice.call(sw.children),verb=document.getElementById('verb');
+  var verbs=['먹어도','마셔도','먹어도','사도'];
+  var toast=document.getElementById('toast'),tshop=document.getElementById('tshop');
+  var i=0;
+  function fit(){sw.style.width=items[i].offsetWidth+'px'}
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  window.addEventListener('resize',fit);
+  if(moving){
+    setInterval(function(){
+      var prev=items[i];prev.classList.remove('on');prev.classList.add('out');
+      i=(i+1)%items.length;var cur=items[i];cur.classList.remove('out');
+      setTimeout(function(){prev.classList.remove('out')},600);
+      cur.classList.add('on');fit();verb.textContent=verbs[i];
+      toast.classList.remove('on');
+      setTimeout(function(){tshop.textContent=cur.textContent;toast.classList.add('on')},450);
+    },2600);
+  }
+
+  /* 3 쓰는 법: 탭 세 개, 보일 때만 3초마다 넘김 */
+  var caps=['결제한 영수증을<br>앱으로 찍어요','어느 가게든<br>같은 한&nbsp;장에 찍혀요','10개가 모이면<br>가게 QR을 찍고 쿠폰을 써요'];
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var shots=[].slice.call(document.querySelectorAll('.dphone img'));
+  var cap=document.getElementById('cap'),panel=document.getElementById('howpanel');
+  var cur=0,timer=null,seen=false,DUR=3000;
+  function show(n,fromUser){
+    cur=n;
+    tabs.forEach(function(t,k){
+      var on=k===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.remove('run');
+    });
+    shots.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    cap.innerHTML=caps[n];panel.setAttribute('aria-labelledby','t'+n);
+    if(fromUser)stop();
+    run();
+  }
+  function run(){
+    clearTimeout(timer);
+    if(!moving||!seen)return;
+    var t=tabs[cur];void t.offsetWidth;t.style.setProperty('--dur',DUR+'ms');t.classList.add('run');
+    timer=setTimeout(function(){show((cur+1)%tabs.length)},DUR);
+  }
+  function stop(){clearTimeout(timer)}
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){show(k,true)});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();var n=(cur+d+tabs.length)%tabs.length;show(n,true);tabs[n].focus()}
+    });
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        seen=e.isIntersecting;
+        if(seen)run();else{stop();tabs[cur].classList.remove('run')}
+      });
+    },{threshold:.35}).observe(document.querySelector('.dphone'));
+  }
+
+  /* 7 신청: 지금은 미리 보기 */
+  [].forEach.call(document.querySelectorAll('form.form'),function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      f.querySelector('.msg').textContent='지금은 미리 보기라 접수되지 않아요';
+    });
+  });
+})();
+</script>
+</body>
+</html>
